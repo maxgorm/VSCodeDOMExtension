@@ -71,26 +71,37 @@ These commands must pass prior to packaging or publishing the extension.
 
 ## 🌐 Launching Chromium with CDP
 
-The extension connects only to browsers started with the remote debugging port enabled:
+**⚠️ Important**: This extension requires Chrome to be launched with remote debugging enabled. Regular Chrome won't work.
 
-- **Windows (Chrome)**: create/modify a shortcut target to
-	```
-	"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222
-	```
-- **Windows (Edge)**: use
-	```
-	"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe" --remote-debugging-port=9222
-	```
-- **macOS (Chrome)**:
-	```bash
-	open -a "Google Chrome" --args --remote-debugging-port=9222
-	```
-- **Linux**:
-	```bash
-	google-chrome --remote-debugging-port=9222
-	```
+See **[CHROME_SETUP.md](CHROME_SETUP.md)** for detailed instructions, scripts, and troubleshooting.
 
-You can change the port in settings if `9222` is already in use.
+### Quick Start (Windows)
+
+```powershell
+# Close all Chrome instances first
+Get-Process chrome -ErrorAction SilentlyContinue | Stop-Process -Force
+
+# Launch Chrome with CDP enabled
+Start-Process "C:\Program Files\Google\Chrome\Application\chrome.exe" -ArgumentList '--remote-debugging-port=9222','--user-data-dir=C:\Temp\chrome-cdp-profile'
+```
+
+### Quick Start (macOS)
+
+```bash
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --remote-debugging-port=9222 \
+  --user-data-dir=/tmp/chrome-cdp-profile
+```
+
+### Quick Start (Linux)
+
+```bash
+google-chrome \
+  --remote-debugging-port=9222 \
+  --user-data-dir=/tmp/chrome-cdp-profile
+```
+
+**💡 Tip**: Create a desktop shortcut or script to make launching easier. See [CHROME_SETUP.md](CHROME_SETUP.md) for examples.
 
 ## 📋 Manual Test Plan
 

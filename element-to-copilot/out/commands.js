@@ -236,10 +236,8 @@ class ElementToCopilotController {
         };
         const prompt = (0, prompt_1.makeMultiElementPrompt)(multiPayload, settings);
         await vscode.env.clipboard.writeText(prompt);
-        const document = await vscode.workspace.openTextDocument({ content: prompt, language: 'markdown' });
-        await vscode.window.showTextDocument(document, { preview: false });
         const elementCount = payloads.length;
-        vscode.window.setStatusBarMessage(`${elementCount} element${elementCount > 1 ? 's' : ''} captured → prompt copied.`, 4000);
+        vscode.window.showInformationMessage(`✓ ${elementCount} element${elementCount > 1 ? 's' : ''} captured and copied to clipboard!`);
         this.lastPrompt = prompt;
         this.lastInstruction = payloads.map(p => p.userComment || '').join('; ');
         this.pushPromptHistory(prompt, this.lastInstruction);

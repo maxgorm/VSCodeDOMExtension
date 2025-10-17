@@ -200,9 +200,10 @@ async function injectOverlayUI(client) {
         isOverlayElement(el) {
           if (!el) return false;
           
+          // Check for overlay UI elements (but NOT selected elements with etc-element-highlight)
           if (el.classList) {
             const classes = Array.from(el.classList);
-            if (classes.some(cls => cls.startsWith('etc-'))) return true;
+            if (classes.some(cls => cls.startsWith('etc-') && cls !== 'etc-element-highlight')) return true;
           }
           
           if (el.id && (el.id.startsWith('${OVERLAY_NAMESPACE}') || el.id === '${OVERLAY_NAMESPACE}-styles')) {

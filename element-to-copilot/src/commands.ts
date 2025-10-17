@@ -253,13 +253,9 @@ export class ElementToCopilotController implements vscode.Disposable {
     const prompt = makeMultiElementPrompt(multiPayload, settings);
     await vscode.env.clipboard.writeText(prompt);
 
-    const document = await vscode.workspace.openTextDocument({ content: prompt, language: 'markdown' });
-    await vscode.window.showTextDocument(document, { preview: false });
-
     const elementCount = payloads.length;
-    vscode.window.setStatusBarMessage(
-      `${elementCount} element${elementCount > 1 ? 's' : ''} captured → prompt copied.`,
-      4000
+    vscode.window.showInformationMessage(
+      `✓ ${elementCount} element${elementCount > 1 ? 's' : ''} captured and copied to clipboard!`
     );
 
     this.lastPrompt = prompt;
